@@ -1,4 +1,4 @@
-//! # ai_avc: a reconstruction of Any Video Converter
+//! # transmute: a reconstruction of Any Video Converter
 //!
 //! Any Video Converter (AVC, by Anvsoft) is a Windows GUI (MFC + DuiLib) that
 //! puts a profile catalog in front of FFmpeg. Analysis of the installed
@@ -17,8 +17,8 @@
 //! command → run) and the downloader on top of the files of the installed
 //! copy. Two front-ends share it:
 //!
-//! * `src/main.rs`: the `ai_avc` command-line tool;
-//! * `src/bin/ai_avc_gui/`: the `ai_avc_gui` desktop app (egui).
+//! * `src/main.rs`: the `transmute` command-line tool;
+//! * `src/bin/transmute_gui/`: the `transmute_gui` desktop app (egui).
 //!
 //! DVD burning, the screen recorder and the licensing/DRM components are not
 //! included.

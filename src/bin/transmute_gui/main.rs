@@ -1,4 +1,4 @@
-//! # ai_avc_gui: desktop front-end for the ai_avc library
+//! # transmute_gui: desktop front-end for the transmute library
 //!
 //! A window in the style of Any Video Converter's main screen:
 //!
@@ -39,14 +39,14 @@ fn main() -> eframe::Result {
     }
     let options = eframe::NativeOptions {
         viewport: viewport
-            .with_title("AI AVC - Any Video Converter")
+            .with_title("Transmute - video converter")
             .with_inner_size([1280.0, 820.0])
             .with_min_inner_size([960.0, 600.0])
             .with_drag_and_drop(true),
         ..Default::default()
     };
     eframe::run_native(
-        "ai_avc_gui",
+        "transmute_gui",
         options,
         Box::new(|cc| Ok(Box::new(app::AvcApp::new(cc)))),
     )

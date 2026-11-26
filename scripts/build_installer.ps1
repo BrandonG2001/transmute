@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-    Build the Windows installer (dist\ai_avc-<version>-setup.exe).
+    Build the Windows installer (dist\transmute-<version>-setup.exe).
 
 .DESCRIPTION
-    Runs scripts\package.ps1 to assemble dist\ai_avc, then compiles
-    installer\ai_avc.iss with Inno Setup 6 (https://jrsoftware.org/isinfo.php).
+    Runs scripts\package.ps1 to assemble dist\transmute, then compiles
+    installer\transmute.iss with Inno Setup 6 (https://jrsoftware.org/isinfo.php).
     The version comes from Cargo.toml. -FfmpegDir, -AvcDir and -SkipBuild
     are passed through to package.ps1.
 
@@ -15,7 +15,7 @@
     powershell -ExecutionPolicy Bypass -File scripts\build_installer.ps1 -SkipPackage
 #>
 param(
-    # Use the existing dist\ai_avc instead of running package.ps1.
+    # Use the existing dist\transmute instead of running package.ps1.
     [switch]$SkipPackage,
     # Path to ISCC.exe if it is not in a standard location or on PATH.
     [string]$Iscc,
@@ -27,7 +27,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
-$sourceDir = Join-Path $repo 'dist\ai_avc'
+$sourceDir = Join-Path $repo 'dist\transmute'
 
 # 1. Portable folder -----------------------------------------------------------
 if (-not $SkipPackage) {
@@ -36,7 +36,7 @@ if (-not $SkipPackage) {
     if ($AvcDir) { $packageArgs.AvcDir = $AvcDir }
     & (Join-Path $PSScriptRoot 'package.ps1') @packageArgs
 }
-if (-not (Test-Path (Join-Path $sourceDir 'ai_avc_gui.exe'))) {
+if (-not (Test-Path (Join-Path $sourceDir 'transmute_gui.exe'))) {
     throw "$sourceDir is missing or incomplete (run without -SkipPackage)"
 }
 
@@ -61,11 +61,11 @@ if (-not $version) { throw 'Could not read the version from Cargo.toml' }
 # ISCC rewrites resources in the finished .exe, which Defender's Controlled Folder
 # Access (it protects Desktop, Documents, ...) blocks with "EndUpdateResource failed".
 # Compile into %TEMP% and move the result instead.
-$name = "ai_avc-$version-setup.exe"
-$tempOut = Join-Path $env:TEMP 'ai_avc_installer'
+$name = "transmute-$version-setup.exe"
+$tempOut = Join-Path $env:TEMP 'transmute_installer'
 New-Item -ItemType Directory -Force $tempOut | Out-Null
 Write-Host "Compiling installer for version $version ..." -ForegroundColor Cyan
-& $Iscc /Q "/DAppVersion=$version" "/DSourceDir=$sourceDir" "/DOutputDir=$tempOut" (Join-Path $repo 'installer\ai_avc.iss')
+& $Iscc /Q "/DAppVersion=$version" "/DSourceDir=$sourceDir" "/DOutputDir=$tempOut" (Join-Path $repo 'installer\transmute.iss')
 if ($LASTEXITCODE -ne 0) { throw 'Inno Setup compilation failed' }
 
 $setup = Join-Path $repo "dist\$name"

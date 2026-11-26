@@ -33,19 +33,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ai_avc"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "clap",
- "eframe",
- "png",
- "rfd",
- "roxmltree",
- "winresource",
-]
-
-[[package]]
 name = "android-activity"
 version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2070,6 +2057,19 @@ name = "tracing-core"
 version = "0.1.36"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a"
+
+[[package]]
+name = "transmute"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "eframe",
+ "png",
+ "rfd",
+ "roxmltree",
+ "winresource",
+]
 
 [[package]]
 name = "typeid"

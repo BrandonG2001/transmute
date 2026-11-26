@@ -97,12 +97,19 @@ pub fn parse(text: &str) -> Result<Vec<DefaultChange>> {
 pub fn apply(db: &mut ProfileDb, changes: &[DefaultChange]) -> Vec<String> {
     let mut warnings = Vec::new();
     for c in changes {
-        let Some(profile) = db.profiles.iter_mut().find(|p| p.name.eq_ignore_ascii_case(&c.profile)) else {
+        let Some(profile) = db
+            .profiles
+            .iter_mut()
+            .find(|p| p.name.eq_ignore_ascii_case(&c.profile))
+        else {
             warnings.push(format!("line {}: unknown profile [{}]", c.line, c.profile));
             continue;
         };
         let Some(param) = profile.find_param(&c.setting).cloned() else {
-            warnings.push(format!("line {}: profile '{}' has no setting '{}'", c.line, profile.name, c.setting));
+            warnings.push(format!(
+                "line {}: profile '{}' has no setting '{}'",
+                c.line, profile.name, c.setting
+            ));
             continue;
         };
         // Same rules as a user override (read-only, list, editable characters).
@@ -115,7 +122,11 @@ pub fn apply(db: &mut ProfileDb, changes: &[DefaultChange]) -> Vec<String> {
             .iter_mut()
             .find(|p| p.section == param.section && p.key == param.key)
             .expect("found above");
-        match target.values.iter().position(|v| v.eq_ignore_ascii_case(&c.value)) {
+        match target
+            .values
+            .iter()
+            .position(|v| v.eq_ignore_ascii_case(&c.value))
+        {
             Some(index) => target.default_index = index,
             None => {
                 // An allowed free-typed value (editable setting): add it to the choices.
@@ -136,10 +147,13 @@ pub fn load_catalog(
     program_data_dir: Option<&Path>,
 ) -> Result<(ProfileDb, DefaultsSource, Vec<String>)> {
     let mut db = ProfileDb::load(profiles_xml)?;
-    let file = program_data_dir.map(|d| d.join(FILE_NAME)).filter(|p| p.is_file());
+    let file = program_data_dir
+        .map(|d| d.join(FILE_NAME))
+        .filter(|p| p.is_file());
     let (text, source) = match file {
         Some(path) => (
-            std::fs::read_to_string(&path).with_context(|| format!("reading {}", path.display()))?,
+            std::fs::read_to_string(&path)
+                .with_context(|| format!("reading {}", path.display()))?,
             DefaultsSource::File(path),
         ),
         None => (BUILTIN.to_string(), DefaultsSource::Builtin),
@@ -161,8 +175,14 @@ mod tests {
     #[test]
     fn builtin_file_parses() {
         let changes = parse(BUILTIN).unwrap();
-        assert!(changes.iter().any(|c| c.profile == "mp3_audio" && c.setting == "audio.bitrate" && c.value == "256"));
-        assert!(changes.iter().any(|c| c.profile == "mp3_audio" && c.setting == "audio.samplerate" && c.value == "48000"));
+        assert!(
+            changes.iter().any(|c| c.profile == "mp3_audio"
+                && c.setting == "audio.bitrate"
+                && c.value == "256")
+        );
+        assert!(changes.iter().any(|c| c.profile == "mp3_audio"
+            && c.setting == "audio.samplerate"
+            && c.value == "48000"));
     }
 
     #[test]
@@ -171,11 +191,20 @@ mod tests {
         let text = "# comment\n[iphonexr]\nAudio Bitrate = 64\nvideo.bitrate = 1234\nvideo.size = 1x1\nnope = 1\n[missing]\naudio.bitrate = 1\n";
         let warnings = apply(&mut db, &parse(text).unwrap());
         let p = db.profile("iphonexr").unwrap();
-        assert_eq!(p.param(Section::Audio, "bitrate").unwrap().default_value(), "64");
+        assert_eq!(
+            p.param(Section::Audio, "bitrate").unwrap().default_value(),
+            "64"
+        );
         // editable setting: a new allowed value is added and becomes the default
-        assert_eq!(p.param(Section::Video, "bitrate").unwrap().default_value(), "1234");
+        assert_eq!(
+            p.param(Section::Video, "bitrate").unwrap().default_value(),
+            "1234"
+        );
         // not editable and not in the list: unchanged, warned
-        assert_eq!(p.param(Section::Video, "size").unwrap().default_value(), "1792x828");
+        assert_eq!(
+            p.param(Section::Video, "size").unwrap().default_value(),
+            "1792x828"
+        );
         assert_eq!(warnings.len(), 3, "{warnings:?}");
     }
 

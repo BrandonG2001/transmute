@@ -1,6 +1,6 @@
-; Inno Setup script for AI AVC.
+; Inno Setup script for Transmute.
 ;
-; Packs the portable folder made by scripts\package.ps1 (dist\ai_avc) into a
+; Packs the portable folder made by scripts\package.ps1 (dist\transmute) into a
 ; single setup .exe. Build it with scripts\build_installer.ps1, which runs
 ; package.ps1 first and passes the version from Cargo.toml.
 ;
@@ -13,14 +13,14 @@
   #define AppVersion "0.0.0"
 #endif
 #ifndef SourceDir
-  #define SourceDir "..\dist\ai_avc"
+  #define SourceDir "..\dist\transmute"
 #endif
 #ifndef OutputDir
   #define OutputDir "..\dist"
 #endif
 
-#define AppName "AI AVC"
-#define AppExe "ai_avc_gui.exe"
+#define AppName "Transmute"
+#define AppExe "transmute_gui.exe"
 
 [Setup]
 ; Keep this AppId fixed: it is how upgrades and the uninstaller find an existing install.
@@ -37,7 +37,7 @@ PrivilegesRequiredOverridesAllowed=dialog
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir={#OutputDir}
-OutputBaseFilename=ai_avc-{#AppVersion}-setup
+OutputBaseFilename=transmute-{#AppVersion}-setup
 SetupIconFile=..\assets\icon.ico
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}
@@ -56,11 +56,11 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "addtopath"; Description: "Add the install folder to PATH (run ai_avc from any terminal)"; GroupDescription: "Command line:"; Flags: unchecked
+Name: "addtopath"; Description: "Add the install folder to PATH (run transmute from any terminal)"; GroupDescription: "Command line:"; Flags: unchecked
 
 [Files]
-Source: "{#SourceDir}\ai_avc.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#SourceDir}\ai_avc_gui.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\transmute.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\transmute_gui.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\data\profiles.xml"; DestDir: "{app}\data"; Flags: ignoreversion
 ; Keep the user's edits to the defaults file when upgrading.
 Source: "{#SourceDir}\data\profile_defaults.ini"; DestDir: "{app}\data"; Flags: onlyifdoesntexist uninsneveruninstall

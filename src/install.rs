@@ -10,8 +10,8 @@
 //!
 //! **Portable (standalone)**, built by `scripts\package.ps1`; no AVC needed:
 //! ```text
-//! ai_avc\
-//!   ai_avc.exe, ai_avc_gui.exe
+//! transmute\
+//!   transmute.exe, transmute_gui.exe
 //!   data\profiles.xml
 //!   tools\ffmpeg.exe, ffprobe.exe, yt-dlp.exe, mac.exe
 //! ```
@@ -66,7 +66,7 @@ pub const STANDALONE_FFMPEG_DIRS: &[&str] = &[
 /// Sub-folder of the portable layout that holds the tools.
 pub const TOOLS_DIR: &str = "tools";
 
-/// Where a tool was found. Shown by `ai_avc info` and in the GUI.
+/// Where a tool was found. Shown by `transmute info` and in the GUI.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ToolSource {
     /// Chosen explicitly by the user.
@@ -245,7 +245,11 @@ impl Install {
     /// Returns the catalog, where the defaults came from, and any warnings.
     pub fn load_catalog(
         &self,
-    ) -> Result<(crate::profile::ProfileDb, crate::defaults::DefaultsSource, Vec<String>)> {
+    ) -> Result<(
+        crate::profile::ProfileDb,
+        crate::defaults::DefaultsSource,
+        Vec<String>,
+    )> {
         crate::defaults::load_catalog(&self.profiles_xml, self.program_data_dir().as_deref())
     }
 

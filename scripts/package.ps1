@@ -1,13 +1,13 @@
 <#
 .SYNOPSIS
-    Build a standalone (portable) copy of ai_avc that runs without Any Video Converter.
+    Build a standalone (portable) copy of transmute that runs without Any Video Converter.
 
 .DESCRIPTION
-    Creates this layout (default: <repo>\dist\ai_avc):
+    Creates this layout (default: <repo>\dist\transmute):
 
-        ai_avc\
-          ai_avc.exe            command-line tool
-          ai_avc_gui.exe        desktop app
+        transmute\
+          transmute.exe         command-line tool
+          transmute_gui.exe     desktop app
           data\profiles.xml     profile catalog (copied from the AVC install)
           data\profile_defaults.ini   your default values (from config\profile_defaults.ini)
           tools\ffmpeg.exe      FFmpeg   (from -FfmpegDir)
@@ -17,14 +17,14 @@
 
     Both programs look in data\ and tools\ next to themselves before anything
     else (see src\install.rs), so the folder can be copied anywhere. Another
-    FFmpeg can still be chosen at run time: `ai_avc --ffmpeg <path>` or the
+    FFmpeg can still be chosen at run time: `transmute --ffmpeg <path>` or the
     GUI's "FFmpeg: Choose...".
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File scripts\package.ps1
 
 .EXAMPLE
-    powershell -ExecutionPolicy Bypass -File scripts\package.ps1 -FfmpegDir D:\ffmpeg\bin -OutDir D:\Apps\ai_avc
+    powershell -ExecutionPolicy Bypass -File scripts\package.ps1 -FfmpegDir D:\ffmpeg\bin -OutDir D:\Apps\transmute
 #>
 param(
     # Folder containing ffmpeg.exe and ffprobe.exe (a "bin" sub-folder is also checked).
@@ -32,7 +32,7 @@ param(
     # Any Video Converter installation (source of profiles.xml, mac.exe and yt-dlp.exe).
     [string]$AvcDir = 'C:\Program Files (x86)\Anvsoft\Any Video Converter',
     # Output folder. It is replaced on every run.
-    [string]$OutDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'dist\ai_avc'),
+    [string]$OutDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'dist\transmute'),
     # Reuse the existing release build instead of running cargo.
     [switch]$SkipBuild
 )
@@ -55,7 +55,7 @@ if (-not $SkipBuild) {
     if ($LASTEXITCODE -ne 0) { throw 'cargo build failed' }
 }
 $release = Join-Path $repo 'target\release'
-foreach ($exe in 'ai_avc.exe', 'ai_avc_gui.exe') {
+foreach ($exe in 'transmute.exe', 'transmute_gui.exe') {
     if (-not (Test-Path (Join-Path $release $exe))) { throw "$exe not found in $release (build first or drop -SkipBuild)" }
 }
 
@@ -71,7 +71,7 @@ if (-not (Test-Path $profiles)) { throw "profiles.xml not found at $profiles (us
 # Stop before touching anything.
 if (Test-Path $OutDir) {
     $full = (Resolve-Path $OutDir).Path
-    $running = Get-Process ai_avc, ai_avc_gui, ffmpeg, ffprobe -ErrorAction SilentlyContinue |
+    $running = Get-Process transmute, transmute_gui, ffmpeg, ffprobe -ErrorAction SilentlyContinue |
         Where-Object { $_.Path -and $_.Path.StartsWith($full, [StringComparison]::OrdinalIgnoreCase) }
     if ($running) {
         throw "Close the running program(s) from $full first: $(($running | ForEach-Object { "$($_.ProcessName) (PID $($_.Id))" }) -join ', ')"
@@ -81,7 +81,7 @@ if (Test-Path $OutDir) {
 $data = New-Item -ItemType Directory -Force (Join-Path $OutDir 'data')
 $tools = New-Item -ItemType Directory -Force (Join-Path $OutDir 'tools')
 
-Copy-Item (Join-Path $release 'ai_avc.exe'), (Join-Path $release 'ai_avc_gui.exe') $OutDir
+Copy-Item (Join-Path $release 'transmute.exe'), (Join-Path $release 'transmute_gui.exe') $OutDir
 Copy-Item $profiles $data
 # Your profile defaults (also built into the exes); editable here without rebuilding.
 Copy-Item (Join-Path $repo 'config\profile_defaults.ini') $data
@@ -101,6 +101,6 @@ if ($yt) { Copy-Item $yt $tools } else { Write-Warning "yt-dlp.exe not found: Ad
 
 # 4. Verify with the packaged CLI ------------------------------------------------
 Write-Host "`nPackaged into $OutDir" -ForegroundColor Green
-& (Join-Path $OutDir 'ai_avc.exe') info
+& (Join-Path $OutDir 'transmute.exe') info
 $size = (Get-ChildItem $OutDir -Recurse -File | Measure-Object Length -Sum).Sum / 1MB
 Write-Host ("Total size: {0:N0} MB" -f $size)

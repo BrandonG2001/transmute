@@ -83,8 +83,14 @@ fn sd_arrowhead(p: Vec2, c: Vec2, r: f32, a: f32, size: f32) -> f32 {
     let radial = (a.cos(), a.sin());
     let tangent = (-a.sin(), a.cos());
     let end = (c.0 + r * radial.0, c.1 + r * radial.1);
-    let tip = (end.0 + tangent.0 * size * 1.1, end.1 + tangent.1 * size * 1.1);
-    let back = (end.0 - tangent.0 * size * 0.15, end.1 - tangent.1 * size * 0.15);
+    let tip = (
+        end.0 + tangent.0 * size * 1.1,
+        end.1 + tangent.1 * size * 1.1,
+    );
+    let back = (
+        end.0 - tangent.0 * size * 0.15,
+        end.1 - tangent.1 * size * 0.15,
+    );
     let b1 = (back.0 + radial.0 * size, back.1 + radial.1 * size);
     let b2 = (back.0 - radial.0 * size, back.1 - radial.1 * size);
     sd_triangle(p, tip, b1, b2)
@@ -97,7 +103,11 @@ fn coverage(d: f32, px: f32) -> f32 {
 
 /// Linear interpolation between two RGB colours.
 fn mix(a: [f32; 3], b: [f32; 3], t: f32) -> [f32; 3] {
-    [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
+    [
+        a[0] + (b[0] - a[0]) * t,
+        a[1] + (b[1] - a[1]) * t,
+        a[2] + (b[2] - a[2]) * t,
+    ]
 }
 
 /// Draw the icon at `size` x `size` pixels as straight (non-premultiplied) RGBA.
@@ -136,7 +146,10 @@ fn render(size: u32) -> Vec<u8> {
             let fg_a = coverage(fg, px) * bg_a;
             rgb = mix(rgb, [1.0, 1.0, 1.0], fg_a);
 
-            out.extend(rgb.iter().map(|c| (c.clamp(0.0, 1.0) * 255.0).round() as u8));
+            out.extend(
+                rgb.iter()
+                    .map(|c| (c.clamp(0.0, 1.0) * 255.0).round() as u8),
+            );
             out.push((bg_a * 255.0).round() as u8);
         }
     }
@@ -192,5 +205,9 @@ fn main() {
     let big = &images.last().expect("at least one size").1;
     fs::write(dir.join("icon.png"), big).expect("write icon.png");
 
-    println!("wrote {} and icon.png ({} sizes)", dir.join("icon.ico").display(), images.len());
+    println!(
+        "wrote {} and icon.png ({} sizes)",
+        dir.join("icon.ico").display(),
+        images.len()
+    );
 }

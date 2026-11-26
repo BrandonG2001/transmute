@@ -1,5 +1,5 @@
 [package]
-name = "ai_avc"
+name = "transmute"
 version = "0.1.0"
 edition = "2024"
 description = "Command-line reconstruction of Any Video Converter's conversion pipeline, driven by its installed profiles.xml and bundled FFmpeg"
@@ -9,7 +9,7 @@ description = "Command-line reconstruction of Any Video Converter's conversion p
 anyhow = "1"
 # Command-line parsing via #[derive(Parser)].
 clap = { version = "4", features = ["derive"] }
-# GUI (ai_avc_gui only): egui + native window, OpenGL renderer, and saving settings between sessions.
+# GUI (transmute_gui only): egui + native window, OpenGL renderer, and saving settings between sessions.
 eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "persistence"] }
 # Native Windows open/save/folder dialogs for the GUI.
 rfd = "0.17"

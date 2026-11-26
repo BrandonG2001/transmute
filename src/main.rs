@@ -1,8 +1,8 @@
-//! # ai_avc: command-line front-end
+//! # transmute: command-line front-end
 //!
 //! All the conversion logic lives in the library crate (`src/lib.rs`, which
 //! has the architecture overview and module map). This file only turns command-line
-//! arguments into library calls. The desktop GUI in `src/bin/ai_avc_gui/` is the
+//! arguments into library calls. The desktop GUI in `src/bin/transmute_gui/` is the
 //! other front-end on the same library.
 
 use std::path::{Path, PathBuf};
@@ -10,13 +10,13 @@ use std::path::{Path, PathBuf};
 use anyhow::{Context, Result, bail};
 use clap::{Args, Parser, Subcommand, ValueEnum};
 
-use ai_avc::cmdline::{self, Edits, GlobalOptions, JobRequest, Volume, output_path, parse_crop};
-use ai_avc::encoders::{self, EncoderSet, HwEncoder};
-use ai_avc::filters::{AspectMode, FitOptions, PictureEdits};
-use ai_avc::install::{self, Install};
-use ai_avc::profile::{ProfileDb, QualityLevel, Section};
-use ai_avc::settings::{EncodeSettings, Selection};
-use ai_avc::{downloader, media, runner};
+use transmute::cmdline::{self, Edits, GlobalOptions, JobRequest, Volume, output_path, parse_crop};
+use transmute::encoders::{self, EncoderSet, HwEncoder};
+use transmute::filters::{AspectMode, FitOptions, PictureEdits};
+use transmute::install::{self, Install};
+use transmute::profile::{ProfileDb, QualityLevel, Section};
+use transmute::settings::{EncodeSettings, Selection};
+use transmute::{downloader, media, runner};
 
 // ---------------------------------------------------------------------------
 // Command-line interface
@@ -24,7 +24,7 @@ use ai_avc::{downloader, media, runner};
 
 #[derive(Parser)]
 #[command(
-    name = "ai_avc",
+    name = "transmute",
     version,
     about = "Convert media using Any Video Converter's profiles and bundled FFmpeg"
 )]
@@ -35,7 +35,7 @@ struct Cli {
     avc_dir: Option<PathBuf>,
 
     /// Use this ffmpeg.exe (and the ffprobe.exe next to it) instead of the one found
-    /// automatically. Run `ai_avc info` to see which one that is.
+    /// automatically. Run `transmute info` to see which one that is.
     #[arg(long, global = true)]
     ffmpeg: Option<PathBuf>,
 

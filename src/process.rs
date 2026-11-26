@@ -3,7 +3,7 @@
 //! Two shared pieces live here:
 //!
 //! * [`command`] builds a `std::process::Command` that does not open a console
-//!   window on Windows. A GUI process (like AVCFree.exe or `ai_avc_gui`) has no
+//!   window on Windows. A GUI process (like AVCFree.exe or `transmute_gui`) has no
 //!   console, so Windows would otherwise create a black console window for every
 //!   FFmpeg run. AVC avoids this too; its `CFFmpegCmd` reads output through pipes.
 //! * [`spawn_line_reader`] turns a child's stdout/stderr into a channel of text

@@ -832,7 +832,8 @@ pub fn prepare_merge(inputs: &[PathBuf], output: &Path, write_list: bool) -> Res
         .iter()
         .map(|p| std::path::absolute(p).unwrap_or_else(|_| p.clone()))
         .collect();
-    let list_file = std::env::temp_dir().join(format!("ai_avc_concat_{}.txt", std::process::id()));
+    let list_file =
+        std::env::temp_dir().join(format!("transmute_concat_{}.txt", std::process::id()));
     let (list, args) = build_merge(&inputs, &list_file, output);
     if write_list {
         std::fs::write(&list_file, &list)

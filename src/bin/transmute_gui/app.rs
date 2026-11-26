@@ -18,15 +18,15 @@ use std::sync::mpsc::{self, Receiver};
 
 use eframe::egui::{self, Align, Color32, Layout, RichText};
 
-use ai_avc::cmdline::{Edits, GlobalOptions, Volume, format_timestamp, parse_timestamp};
-use ai_avc::downloader::DownloadRequest;
-use ai_avc::encoders::HwEncoder;
-use ai_avc::filters::{AspectMode, Crop};
-use ai_avc::install::{self, Install};
-use ai_avc::media::MediaInfo;
-use ai_avc::profile::{Param, Profile, ProfileDb, QualityLevel, Section};
-use ai_avc::runner::format_hms;
-use ai_avc::settings::{self, EncodeSettings, Selection};
+use transmute::cmdline::{Edits, GlobalOptions, Volume, format_timestamp, parse_timestamp};
+use transmute::downloader::DownloadRequest;
+use transmute::encoders::HwEncoder;
+use transmute::filters::{AspectMode, Crop};
+use transmute::install::{self, Install};
+use transmute::media::MediaInfo;
+use transmute::profile::{Param, Profile, ProfileDb, QualityLevel, Section};
+use transmute::runner::format_hms;
+use transmute::settings::{self, EncodeSettings, Selection};
 
 use crate::worker::{self, ConvertBatch, ConvertItem, HwChoice, ItemId, Notifier, ToUi};
 
@@ -284,7 +284,7 @@ impl AvcApp {
     fn load_install(&mut self, manual_dir: Option<PathBuf>) {
         let load = |dir: Option<&Path>| {
             Install::locate(dir).and_then(|install| {
-                // profiles.xml plus your profile_defaults.ini (see ai_avc::defaults)
+                // profiles.xml plus your profile_defaults.ini (see transmute::defaults)
                 let (db, source, warnings) = install.load_catalog()?;
                 Ok((install, db, source, warnings))
             })

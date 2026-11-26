@@ -1,7 +1,7 @@
-# ai_avc
+# transmute
 
 A reconstruction of **Any Video Converter** (Anvsoft), written in Rust, with a
-command-line tool (`ai_avc.exe`) and a desktop app (`ai_avc_gui.exe`).
+command-line tool (`transmute.exe`) and a desktop app (`transmute_gui.exe`).
 
 It reads AVC's profile catalog (`profiles.xml`), turns a profile and your choices
 into the same kind of FFmpeg command line that AVC's `avctranscode.dll` builds, and
@@ -17,11 +17,11 @@ How the behaviour was recovered is described in
 powershell -ExecutionPolicy Bypass -File scripts\package.ps1
 ```
 
-This builds the release binaries and assembles `dist\ai_avc\`:
+This builds the release binaries and assembles `dist\transmute\`:
 
 ```text
-ai_avc\
-  ai_avc.exe, ai_avc_gui.exe
+transmute\
+  transmute.exe, transmute_gui.exe
   data\profiles.xml                 from the AVC install
   data\profile_defaults.ini         your default values (see below)
   tools\ffmpeg.exe, ffprobe.exe     from C:\Program Files (x86)\ffmpeg  (-FfmpegDir to change)
@@ -29,7 +29,7 @@ ai_avc\
 ```
 
 The folder works on its own: copy it anywhere and run it, with no Any Video
-Converter installation needed. `ai_avc info` shows where everything was found.
+Converter installation needed. `transmute info` shows where everything was found.
 The script's `-FfmpegDir`, `-AvcDir` and `-OutDir` options change the sources and
 destination.
 
@@ -40,15 +40,15 @@ powershell -ExecutionPolicy Bypass -File scripts\build_installer.ps1
 ```
 
 This runs `package.ps1` (it accepts the same `-FfmpegDir`, `-AvcDir` and `-SkipBuild`
-options; `-SkipPackage` reuses an existing `dist\ai_avc`) and compiles
-`installer\ai_avc.iss` with [Inno Setup 6](https://jrsoftware.org/isinfo.php)
-(`winget install JRSoftware.InnoSetup`) into `dist\ai_avc-<version>-setup.exe`. The
+options; `-SkipPackage` reuses an existing `dist\transmute`) and compiles
+`installer\transmute.iss` with [Inno Setup 6](https://jrsoftware.org/isinfo.php)
+(`winget install JRSoftware.InnoSetup`) into `dist\transmute-<version>-setup.exe`. The
 version comes from `Cargo.toml`.
 
 The installer puts the same portable layout in place, for the current user by default
-(`%LOCALAPPDATA%\Programs\AI AVC`, no admin rights) or for all users
+(`%LOCALAPPDATA%\Programs\Transmute`, no admin rights) or for all users
 (`Program Files`). It adds a Start menu shortcut, with optional choices for a desktop
-shortcut and for adding the folder to `PATH` so `ai_avc` works in any terminal. Upgrades
+shortcut and for adding the folder to `PATH` so `transmute` works in any terminal. Upgrades
 keep an edited `data\profile_defaults.ini`. Uninstalling removes the PATH entry too.
 
 ### Changing profile defaults
@@ -64,8 +64,8 @@ audio.samplerate = 48000
 ```
 
 The file is built into both programs. The packaged copy at
-`dist\ai_avc\data\profile_defaults.ini` takes priority, so it can be edited without
-rebuilding. `ai_avc show <profile>` marks the active defaults with `*`; `ai_avc info`
+`dist\transmute\data\profile_defaults.ini` takes priority, so it can be edited without
+rebuilding. `transmute show <profile>` marks the active defaults with `*`; `transmute info`
 shows which file is in use and reports any line it could not apply. Quality presets
 and per-conversion changes still apply on top of these defaults.
 
@@ -73,7 +73,7 @@ and per-conversion changes still apply on top of these defaults.
 
 Each tool is found in this order (details in `src/install.rs`):
 
-1. **Your choice:** `ai_avc --ffmpeg D:\other\ffmpeg.exe ...`, or in the GUI,
+1. **Your choice:** `transmute --ffmpeg D:\other\ffmpeg.exe ...`, or in the GUI,
    *Output & Encoding → FFmpeg → Choose...* (remembered; *Automatic* undoes it).
    An `ffprobe.exe` in the same folder is used as well.
 2. `tools\` next to the program (the portable build).
@@ -101,8 +101,8 @@ for a while.
 ## Desktop app (GUI)
 
 ```text
-cargo run --release --bin ai_avc_gui              # or: target\release\ai_avc_gui.exe
-cargo run --release --bin ai_avc_gui -- a.mkv b.mp4   # start with files in the list
+cargo run --release --bin transmute_gui              # or: target\release\transmute_gui.exe
+cargo run --release --bin transmute_gui -- a.mkv b.mp4   # start with files in the list
 ```
 
 * **Toolbar:** Add Files, Add URL (yt-dlp), Merge Checked (lossless concat),
@@ -164,12 +164,12 @@ Read the modules in this order:
 | File | Purpose |
 |------|---------|
 | `src/lib.rs` | library root: overview of the original architecture, module map, comment conventions |
-| `src/main.rs` | the `ai_avc` command-line front-end |
-| `src/bin/ai_avc_gui/main.rs` | the `ai_avc_gui` window setup |
-| `src/bin/ai_avc_gui/app.rs` | GUI state and layout (egui, immediate mode) |
-| `src/bin/ai_avc_gui/worker.rs` | background threads for probe/convert/merge/download, and messages to the UI |
+| `src/main.rs` | the `transmute` command-line front-end |
+| `src/bin/transmute_gui/main.rs` | the `transmute_gui` window setup |
+| `src/bin/transmute_gui/app.rs` | GUI state and layout (egui, immediate mode) |
+| `src/bin/transmute_gui/worker.rs` | background threads for probe/convert/merge/download, and messages to the UI |
 | `build.rs`, `examples/make_icon.rs`, `assets/` | the application icon (see *Icon*) |
-| `scripts/package.ps1` | builds the standalone `dist\ai_avc` folder |
+| `scripts/package.ps1` | builds the standalone `dist\transmute` folder |
 | `src/process.rs` | spawning tools without console windows; line reader for `\r`-style progress |
 | `src/install.rs` | finding profiles.xml and the tools (portable, standalone FFmpeg, PATH, AVC) |
 | `src/profile.rs` | `profiles.xml` data model and parser |

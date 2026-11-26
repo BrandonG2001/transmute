@@ -17,14 +17,14 @@ use std::sync::mpsc::Sender;
 
 use eframe::egui;
 
-use ai_avc::cmdline::{self, Edits, GlobalOptions, JobRequest};
-use ai_avc::downloader::{self, DownloadRequest};
-use ai_avc::encoders::{self, EncoderSet, HwEncoder};
-use ai_avc::install::Install;
-use ai_avc::media::{self, MediaInfo};
-use ai_avc::profile::Profile;
-use ai_avc::runner::{self, RunEvent};
-use ai_avc::settings::EncodeSettings;
+use transmute::cmdline::{self, Edits, GlobalOptions, JobRequest};
+use transmute::downloader::{self, DownloadRequest};
+use transmute::encoders::{self, EncoderSet, HwEncoder};
+use transmute::install::Install;
+use transmute::media::{self, MediaInfo};
+use transmute::profile::Profile;
+use transmute::runner::{self, RunEvent};
+use transmute::settings::EncodeSettings;
 
 /// Identifies a row in the file list. It stays the same when rows are removed or reordered.
 pub type ItemId = u64;
