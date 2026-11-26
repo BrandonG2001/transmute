@@ -8,12 +8,12 @@
         transmute\
           transmute.exe         command-line tool
           transmute_gui.exe     desktop app
-          data\profiles.xml     profile catalog (copied from the AVC install)
+          data\profiles.xml     profile catalog (from -AvcDir)
           data\profile_defaults.ini   your default values (from config\profile_defaults.ini)
           tools\ffmpeg.exe      FFmpeg   (from -FfmpegDir)
           tools\ffprobe.exe     FFprobe  (from -FfmpegDir)
           tools\yt-dlp.exe      downloader (AVC's auto-updated copy if present)
-          tools\mac.exe         Monkey's Audio encoder for .ape output
+          tools\mac.exe         Monkey's Audio encoder for .ape output (from -AvcDir)
 
     Both programs look in data\ and tools\ next to themselves before anything
     else (see src\install.rs), so the folder can be copied anywhere. Another
@@ -29,8 +29,10 @@
 param(
     # Folder containing ffmpeg.exe and ffprobe.exe (a "bin" sub-folder is also checked).
     [string]$FfmpegDir = 'C:\Program Files (x86)\ffmpeg',
-    # Any Video Converter installation (source of profiles.xml, mac.exe and yt-dlp.exe).
-    [string]$AvcDir = 'C:\Program Files (x86)\Anvsoft\Any Video Converter',
+    # Folder laid out like an Any Video Converter install: data\profiles.xml and
+    # gnu\mac.exe (gnu\yt-dlp.exe is a fallback). An AVC install itself also works:
+    # -AvcDir 'C:\Program Files (x86)\Anvsoft\Any Video Converter'.
+    [string]$AvcDir = (Join-Path $env:USERPROFILE 'Documents\transmute-avc-source'),
     # Output folder. It is replaced on every run.
     [string]$OutDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'dist\transmute'),
     # Reuse the existing release build instead of running cargo.

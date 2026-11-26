@@ -22,11 +22,17 @@ This builds the release binaries and assembles `dist\transmute\`:
 ```text
 transmute\
   transmute.exe, transmute_gui.exe
-  data\profiles.xml                 from the AVC install
+  data\profiles.xml                 from -AvcDir
   data\profile_defaults.ini         your default values (see below)
   tools\ffmpeg.exe, ffprobe.exe     from C:\Program Files (x86)\ffmpeg  (-FfmpegDir to change)
-  tools\yt-dlp.exe, mac.exe         from AVC (yt-dlp: its auto-updated copy)
+  tools\mac.exe                     from -AvcDir
+  tools\yt-dlp.exe                  AVC's auto-updated copy in %APPDATA%\Anvsoft\Common
 ```
+
+`-AvcDir` defaults to `%USERPROFILE%\Documents\transmute-avc-source`, a folder laid
+out like an AVC install (`data\profiles.xml`, `gnu\mac.exe`) so packaging works
+without AVC installed. Pass `-AvcDir "C:\Program Files (x86)\Anvsoft\Any Video
+Converter"` to copy from an AVC install instead.
 
 The folder works on its own: copy it anywhere and run it, with no Any Video
 Converter installation needed. `transmute info` shows where everything was found.

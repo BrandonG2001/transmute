@@ -14,6 +14,9 @@ All notable changes to this project are recorded here.
   a new key, so window state and choices from `ai_avc_gui` are not carried over.
 - The GUI window title and the executables' file description are now
   "Transmute - video converter".
+- `scripts\package.ps1`: `-AvcDir` now defaults to
+  `%USERPROFILE%\Documents\transmute-avc-source` (a folder with AVC's
+  `data\profiles.xml` and `gnu\mac.exe`), so packaging works without AVC installed.
 
 ## [0.1.0]
 
